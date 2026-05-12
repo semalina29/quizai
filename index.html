@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Какой ИИ-инструмент тебе нужен? — Квиз Анны Райской</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f8fc;
+  --bg-grad-1: #e8f1fb;
+  --bg-grad-2: #f7fbff;
+  --ink: #0a2540;
+  --ink-soft: #3d5878;
+  --ink-muted: #6b8aae;
+  --accent: #1e6bd4;
+  --accent-deep: #0d4a9c;
+  --accent-soft: #5b9cf0;
+  --cyan: #38b6ff;
+  --cyan-soft: #c5e6ff;
+  --white: #ffffff;
+  --line: #d9e6f4;
+  --line-soft: #ecf2f9;
+  --shadow-sm: 0 2px 8px rgba(13, 74, 156, 0.06);
+  --shadow-md: 0 8px 32px rgba(13, 74, 156, 0.1);
+  --shadow-lg: 0 24px 80px rgba(13, 74, 156, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 1200px 800px at 10% -10%, rgba(56, 182, 255, 0.12), transparent 60%),
+    radial-gradient(ellipse 1000px 700px at 90% 110%, rgba(30, 107, 212, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg-grad-2) 0%, var(--bg-grad-1) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Decorative floating shapes */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+body::before {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(91, 156, 240, 0.4), transparent 70%);
+  top: -200px; right: -100px;
+  animation: float1 20s ease-in-out infinite;
+}
+body::after {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(56, 182, 255, 0.3), transparent 70%);
+  bottom: -150px; left: -100px;
+  animation: float2 25s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-50px, 60px); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(60px, -50px); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  min-height: 100vh;
+}
+
+/* === HEADER === */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.badge-top .dot {
+  width: 6px; height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.25);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.25); }
+  50% { box-shadow: 0 0 0 8px rgba(56, 182, 255, 0); }
+}
+
+.title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--ink-muted);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* === PROGRESS BAR === */
+.progress-wrap {
+  margin: 32px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translate(50%, -50%);
+  width: 12px; height: 12px;
+  background: var(--white);
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.15);
+}
+
+.progress-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-text span { color: var(--accent); }
+
+/* === CARD === */
+.card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan-soft), transparent);
+}
+
+/* === QUESTION === */
+.question-num {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.question-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.question-hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 28px;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+/* === OPTIONS === */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  position: relative;
+}
+
+.option:hover {
+  border-color: var(--accent-soft);
+  background: var(--line-soft);
+  transform: translateX(4px);
+}
+
+.option.selected {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(30, 107, 212, 0.06), rgba(56, 182, 255, 0.04));
+  box-shadow: 0 4px 16px rgba(30, 107, 212, 0.12);
+}
+
+.option-marker {
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.option.selected .option-marker {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.option.selected .option-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%) rotate(45deg);
+  width: 5px; height: 10px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+}
+
+/* === NAV === */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 14px 20px;
+}
+
+.btn-back:hover { color: var(--accent); }
+.btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.btn-next {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(30, 107, 212, 0.3);
+}
+
+.btn-next:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(30, 107, 212, 0.4);
+}
+
+.btn-next:disabled {
+  background: var(--line);
+  color: var(--ink-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* === INTRO === */
+.intro {
+  text-align: center;
+  padding: 20px 0;
+  animation: fadeIn 0.6s ease;
+}
+
+.intro-icon {
+  width: 88px; height: 88px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  box-shadow: 0 12px 40px rgba(30, 107, 212, 0.3);
+  transform: rotate(-5deg);
+}
+
+.intro-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 32px auto;
+  max-width: 320px;
+}
+
+.feat {
+  padding: 16px 12px;
+  background: var(--line-soft);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.feat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.feat-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: var(--white);
+  border: none;
+  padding: 18px 40px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 32px rgba(30, 107, 212, 0.35);
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.btn-start:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(30, 107, 212, 0.45);
+}
+
+/* === RESULT === */
+.result {
+  animation: fadeInUp 0.8s ease;
+}
+
+.result-label {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+
+.result-emoji {
+  font-size: 64px;
+  text-align: center;
+  margin: 16px 0;
+  filter: drop-shadow(0 8px 16px rgba(30, 107, 212, 0.2));
+}
+
+.context-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(30, 107, 212, 0.06);
+  border: 1px solid rgba(30, 107, 212, 0.15);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 auto 32px;
+  font-weight: 500;
+}
+
+.context-tag {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.context-tag strong {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.context-tag-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  flex-shrink: 0;
+}
+
+.sell-block {
+  background: linear-gradient(135deg, rgba(255, 200, 100, 0.08) 0%, rgba(255, 165, 60, 0.05) 100%) !important;
+  border-left: 3px solid #d99030 !important;
+}
+
+.sell-block .result-block-label {
+  color: #b27020 !important;
+}
+
+.result-footer-note {
+  margin: 24px 0;
+  padding: 18px 22px;
+  background: var(--line-soft);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+.result-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 3.8vw, 34px);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.result-tagline {
+  text-align: center;
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.result-block {
+  background: var(--line-soft);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.result-block-label {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.result-block p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.result-block p + p { margin-top: 12px; }
+
+.result-examples {
+  list-style: none;
+  padding: 0;
+}
+
+.result-examples li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.result-examples li:last-child { border-bottom: none; }
+
+.result-examples li::before {
+  content: '→';
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cta-block {
+  margin-top: 32px;
+  padding: 28px;
+  background: linear-gradient(135deg, rgba(30, 107, 212, 0.04) 0%, rgba(56, 182, 255, 0.06) 100%);
+  border: 1px solid var(--cyan-soft);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.cta-block-text {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.cta-block-text strong { color: var(--ink); font-weight: 700; }
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: var(--white);
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 10px 28px rgba(30, 107, 212, 0.32);
+  transition: all 0.2s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(30, 107, 212, 0.42);
+}
+
+.cta-btn svg {
+  width: 18px; height: 18px;
+}
+
+.result-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.restart-btn {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 16px;
+}
+
+.restart-btn:hover { color: var(--accent-deep); }
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-anim {
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .container { padding: 24px 16px 60px; }
+  .card { padding: 28px 22px; border-radius: 20px; }
+  .intro-features { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .feat { padding: 12px 6px; }
+  .feat-num { font-size: 22px; }
+  .feat-label { font-size: 9px; }
+  .nav { gap: 8px; }
+  .btn-next { padding: 14px 22px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div class="badge-top">
+    <span class="dot"></span>
+    <span>Закрытый канал · Мастер-класс 20 мая</span>
+  </div>
+  <h1 class="title">Какой ИИ-инструмент <em>нужен именно тебе?</em></h1>
+  <p class="subtitle">7 коротких вопросов — и ты поймёшь, с чем ещё тебе будет полезен ИИ. А я помогу тебе это настроить</p>
+</div>
+
+<div id="app"></div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Чем ты занимаешься?",
+    o: [
+      { t: "Наёмный сотрудник в офисе или на удалёнке", v: "employee" },
+      { t: "Эксперт-фрилансер — консультирую, веду клиентов", v: "expert" },
+      { t: "Предприниматель, у меня свой бизнес", v: "business" },
+      { t: "Руководитель или управленец в найме", v: "manager" },
+      { t: "Творческая профессия — контент, дизайн, копирайт", v: "creator" },
+      { t: "В поиске или меняю направление", v: "search" }
+    ]
+  },
+  {
+    q: "С чем ты чаще всего работаешь?",
+    o: [
+      { t: "Документы — договоры, акты, отчёты, инструкции", v: "docs" },
+      { t: "Люди — клиенты, заявки, переписки, вопросы", v: "people" },
+      { t: "Данные и цифры — продажи, отзывы, таблицы, метрики", v: "data" },
+      { t: "Контент — тексты, посты, идеи, сценарии", v: "content" },
+      { t: "Команда и процессы — задачи, координация, планы", v: "team" },
+      { t: "Всё понемногу", v: "mixed" }
+    ]
+  },
+  {
+    q: "Что отнимает у тебя больше всего времени?",
+    o: [
+      { t: "Чтение и обработка длинных документов", v: "docs" },
+      { t: "Однотипные переписки и ответы на одинаковые вопросы", v: "people" },
+      { t: "Сбор данных в одну картину и составление отчётов", v: "data" },
+      { t: "Создание контента и придумывание идей", v: "content" },
+      { t: "Рутинные задачи, которые повторяются каждый день", v: "routine" },
+      { t: "Поиск информации и её структурирование", v: "search" }
+    ]
+  },
+  {
+    q: "Если бы у тебя появилось +3 часа в день, на что бы ты их потратил(а)?",
+    o: [
+      { t: "Развивал(а) бы свой бизнес или проект", v: "business" },
+      { t: "Запустил(а) бы что-то новое — свой продукт, направление", v: "launch" },
+      { t: "Больше времени на семью и себя", v: "life" },
+      { t: "Брал(а) бы больше клиентов и больше зарабатывал(а)", v: "clients" },
+      { t: "Учился(лась) бы новому", v: "learn" },
+      { t: "Просто бы выдохнул(а)", v: "rest" }
+    ]
+  },
+  {
+    q: "Тебе важнее?",
+    o: [
+      { t: "Сэкономить время на рутине", v: "time" },
+      { t: "Сэкономить деньги — не нанимать помощника, не покупать готовые сервисы", v: "money_save" },
+      { t: "Заработать больше — за счёт скорости или новых услуг", v: "earn" },
+      { t: "Перестать упускать важное — заявки, задачи, информацию", v: "miss" },
+      { t: "Перестать зависеть от подрядчиков и разработчиков", v: "indep" }
+    ]
+  },
+  {
+    q: "Зачем тебе ИИ-инструмент?",
+    o: [
+      { t: "Чтобы помогал лично мне в моей работе", v: "self" },
+      { t: "Чтобы упростить работу моей команды", v: "team" },
+      { t: "Чтобы предлагать клиентам как услугу", v: "service" },
+      { t: "Чтобы продавать как готовый продукт", v: "product" },
+      { t: "Чтобы встроить в мой бизнес как часть сервиса", v: "embed" },
+      { t: "Пока не знаю — хочу понять, что вообще возможно", v: "explore" }
+    ]
+  },
+  {
+    q: "Насколько ты разбираешься в технологиях?",
+    o: [
+      { t: "Я полный новичок, мне сложно даже с настройками телефона", v: "newbie" },
+      { t: "Уверенный пользователь, разберусь в любом приложении", v: "user" },
+      { t: "Пробовал(а) ChatGPT и нейросети, что-то получалось", v: "tried" },
+      { t: "Уже что-то собирал(а) сам(а), есть базовый опыт", v: "builder" },
+      { t: "Я из IT/разработки, технически подкован(а)", v: "tech" }
+    ]
+  }
+];
+
+// === КОНТЕКСТ: кто этот человек (определяется q1 + q6) ===
+// Контекст определяет ДЛЯ КОГО мы строим сервис и какие примеры показываем
+const CONTEXTS = {
+  employee: {
+    name: "сотрудник в найме",
+    pronoun: "тебе как сотруднику",
+    audience: "коллеги, руководитель, рабочие документы",
+    avoidClients: true,
+    examplesPool: {
+      docs: [
+        "Помощник по входящим документам — кратко пересказывает длинные регламенты, инструкции, приказы",
+        "Сборщик данных из таблиц и отчётов — за минуту вместо часа",
+        "Анализатор писем и переписок — извлекает суть, задачи, дедлайны",
+        "Помощник для отчётов — собирает данные из разных файлов в одну сводку"
+      ],
+      people: [
+        "Бот-помощник для рабочей переписки — формирует черновики ответов в твоём стиле",
+        "Поиск по корпоративным чатам и переписке — находит нужную информацию за секунды",
+        "Помощник для согласований — отслеживает, что от кого ждёт ответа",
+        "Сводка по входящим — каждое утро готовый список «что важно сделать сегодня»"
+      ],
+      data: [
+        "Сборщик данных для еженедельных отчётов — без копипасты из 5 источников",
+        "Анализатор Excel-таблиц — выводы и графики простыми словами",
+        "Помощник для презентаций — собирает данные и оформляет слайды",
+        "Аналитик результатов команды или отдела — для отчётов руководителю"
+      ],
+      content: [
+        "Помощник для рабочих писем и презентаций — пишет в твоём стиле",
+        "Генератор инструкций и регламентов — описывает процессы за тебя",
+        "Помощник для постов в корпоративных каналах",
+        "Черновики для рассылок и анонсов"
+      ],
+      routine: [
+        "Автоматизатор еженедельных отчётов — собирается сам по расписанию",
+        "Помощник для заполнения шаблонных документов",
+        "Обработчик входящих заявок и запросов",
+        "Сборщик данных из почты и таблиц без копипасты"
+      ],
+      search: [
+        "Поиск по своим документам и заметкам — задаёшь вопрос, получаешь ответ",
+        "Помощник по корпоративной базе знаний",
+        "Сборщик информации с разных сайтов и источников в одну сводку",
+        "Анализатор рынка и конкурентов — для исследований и презентаций"
+      ]
+    }
+  },
+  expert: {
+    name: "эксперт-фрилансер",
+    pronoun: "тебе как эксперту",
+    audience: "клиенты, ученики, твоя экспертная аудитория",
+    avoidClients: false,
+    examplesPool: {
+      docs: [
+        "Анализатор материалов клиента — за минуту понимаешь, с чем работать",
+        "Помощник для подготовки документов под клиентов (договоры, отчёты, диагностика)",
+        "Анализ длинных текстов и исследований — для подготовки к консультациям",
+        "Помощник для разбора кейсов учеников"
+      ],
+      people: [
+        "Бот для квалификации клиентов — отвечает на типовые вопросы, передаёт горячих",
+        "Помощник для ответов в директе — черновики в твоём стиле",
+        "Бот для пробных консультаций и записи",
+        "Помощник по работе с заявками — ничего не теряется"
+      ],
+      data: [
+        "Анализатор отзывов и обратной связи учеников/клиентов",
+        "Сводка по результатам твоих клиентов — для кейсов и отчётов",
+        "Аналитика воронки — где теряются клиенты",
+        "Помощник для еженедельных отчётов клиентам"
+      ],
+      content: [
+        "Помощник для постов и рилс — в твоём стиле, под твою аудиторию",
+        "Генератор идей и сценариев под твою экспертизу",
+        "Помощник для рассылок и прогревов",
+        "Контент-конвейер на месяц вперёд"
+      ],
+      routine: [
+        "Автоматизатор рутины: договоры, акты, КП по шаблону",
+        "Помощник для постпродажного сопровождения клиентов",
+        "Обработчик входящих заявок",
+        "Сборщик отчётов и закрывающих документов"
+      ],
+      search: [
+        "Помощник для подготовки к консультациям — ищет нужное в твоих материалах",
+        "База знаний по твоим клиентам — что обсуждали, что обещали",
+        "Поиск по своим методикам и наработкам",
+        "Анализ рынка и конкурентов в твоей нише"
+      ]
+    }
+  },
+  business: {
+    name: "предприниматель",
+    pronoun: "тебе как предпринимателю",
+    audience: "клиенты, команда, твой бизнес",
+    avoidClients: false,
+    examplesPool: {
+      docs: [
+        "Анализатор договоров и юридических документов",
+        "Помощник для составления документов под клиентов и партнёров",
+        "Разбор отчётов и финансовых документов",
+        "Помощник для коммерческих предложений"
+      ],
+      people: [
+        "Бот для первичных обращений клиентов — 24/7",
+        "Бот для отдела продаж — квалификация и распределение лидов",
+        "Помощник для работы с базой клиентов — не теряет никого",
+        "Бот для постпродажного обслуживания"
+      ],
+      data: [
+        "Аналитика продаж, конверсий, поведения клиентов",
+        "Анализ отзывов и обратной связи — что улучшать",
+        "Финансовая аналитика — где деньги, где утечки",
+        "Дашборд для бизнеса — все ключевые цифры в одном месте"
+      ],
+      content: [
+        "Контент-конвейер для всех каналов твоего бизнеса",
+        "Помощник для рекламных текстов и оферов",
+        "Генератор посадочных страниц и лендингов",
+        "Помощник для рассылок и прогревов"
+      ],
+      routine: [
+        "Автоматизация рутины в бизнесе — документы, заявки, отчёты",
+        "Бот-приёмщик заявок с сайта/мессенджеров",
+        "Помощник для сборки счетов, актов, договоров",
+        "Сводка для руководителя каждое утро"
+      ],
+      search: [
+        "База знаний компании — для команды и клиентов",
+        "Анализ рынка и конкурентов",
+        "Помощник для исследований и поиска инсайтов",
+        "Поиск по корпоративным данным и переписке"
+      ]
+    }
+  },
+  manager: {
+    name: "руководитель",
+    pronoun: "тебе как руководителю",
+    audience: "команда, процессы, отчёты для вышестоящих",
+    avoidClients: false,
+    examplesPool: {
+      docs: [
+        "Анализатор отчётов команды — суть за минуту",
+        "Помощник для подготовки документов для руководства",
+        "Разбор регламентов и нормативных документов",
+        "Помощник для согласований и приказов"
+      ],
+      people: [
+        "Бот для команды — отвечает на типовые вопросы по процессам",
+        "Помощник для онбординга новых сотрудников",
+        "Сборщик статусов от команды — без созвонов",
+        "Помощник для коммуникаций с командой"
+      ],
+      data: [
+        "Дашборд команды — KPI, задачи, прогресс",
+        "Аналитика результатов отдела",
+        "Сводки для руководства — еженедельно/ежемесячно",
+        "Анализ обратной связи от команды и клиентов"
+      ],
+      content: [
+        "Помощник для презентаций руководству",
+        "Генератор отчётов и описаний процессов",
+        "Помощник для коммуникаций — рассылки команде, приказы",
+        "Шаблоны для регламентов и инструкций"
+      ],
+      routine: [
+        "Сводка от команды каждое утро — без созвонов и переписок",
+        "Помощник для контроля задач и сроков",
+        "Автоматизация рутинных отчётов",
+        "Бот для распределения входящих задач по команде"
+      ],
+      search: [
+        "База знаний для команды — все процессы и регламенты",
+        "Поиск по внутренней документации",
+        "Анализ результатов работы команды",
+        "Помощник для подготовки к совещаниям"
+      ]
+    }
+  },
+  creator: {
+    name: "автор контента",
+    pronoun: "тебе как автору",
+    audience: "твоя аудитория, читатели, зрители",
+    avoidClients: false,
+    examplesPool: {
+      docs: [
+        "Помощник для исследований по теме контента",
+        "Разбор источников и статей — для глубоких материалов",
+        "Анализ интервью и расшифровок",
+        "Помощник для сценариев на основе чужих текстов"
+      ],
+      people: [
+        "Бот для общения с аудиторией — отвечает в твоём стиле",
+        "Помощник для работы с заказчиками и брифами",
+        "Помощник для коммерческих переговоров",
+        "Бот для рассылок и анонсов"
+      ],
+      data: [
+        "Анализ откликов аудитории — что заходит, что нет",
+        "Анализ конкурентов и трендов в твоей нише",
+        "Статистика по постам и контенту — выводы простым языком",
+        "Помощник для выбора тем — на основе данных"
+      ],
+      content: [
+        "Контент-конвейер — идеи, заголовки, сценарии под твою аудиторию",
+        "Помощник, который пишет в твоём стиле — на основе твоих текстов",
+        "Генератор хуков и оферов",
+        "Помощник для упаковки контента в разные форматы"
+      ],
+      routine: [
+        "Автоматизация публикаций и рассылок",
+        "Помощник для постпродажки и общения с заказчиками",
+        "Обработчик заявок и брифов",
+        "Помощник для типовых писем и документов"
+      ],
+      search: [
+        "Поиск идей и инсайтов в своей нише",
+        "База своих текстов и наработок — для повторного использования",
+        "Помощник для исследования темы перед материалом",
+        "Анализ тренда — что обсуждают прямо сейчас"
+      ]
+    }
+  },
+  search_role: {
+    name: "человек в поиске",
+    pronoun: "тебе",
+    audience: "пока не определено — это и есть возможность",
+    avoidClients: false,
+    examplesPool: {
+      docs: [
+        "Помощник для разбора учебных материалов и курсов",
+        "Анализатор резюме и вакансий — куда податься",
+        "Помощник для исследований по новой теме",
+        "Сводка по любым документам"
+      ],
+      people: [
+        "Бот для поиска клиентов или работодателя",
+        "Помощник для общения с рекрутерами",
+        "Шаблоны для деловой переписки",
+        "Помощник для нетворкинга"
+      ],
+      data: [
+        "Анализ рынка — куда движется индустрия",
+        "Аналитика собственных проектов и опыта",
+        "Сравнение направлений — какое выбрать",
+        "Помощник для построения личного плана"
+      ],
+      content: [
+        "Помощник для своего блога — упаковать экспертизу",
+        "Генератор контента для портфолио",
+        "Помощник для самопрезентации",
+        "Шаблоны для деловых писем и резюме"
+      ],
+      routine: [
+        "Автоматизация поиска работы или клиентов",
+        "Помощник для отслеживания откликов и встреч",
+        "Шаблоны под рутинные задачи",
+        "Сборщик информации по интересующим темам"
+      ],
+      search: [
+        "Помощник для исследования новых ниш и направлений",
+        "Анализ возможностей рынка",
+        "База знаний для смены профессии",
+        "Помощник для построения своего пути"
+      ]
+    }
+  }
+};
+
+// === БОЛИ ===
+// Каждая боль = смысловой блок результата
+const PAINS = {
+  docs: { label: "работа с документами", emoji: "📄" },
+  people: { label: "переписки и коммуникации", emoji: "💬" },
+  data: { label: "данные и аналитика", emoji: "📊" },
+  content: { label: "создание контента", emoji: "✍️" },
+  routine: { label: "повторяющиеся рутинные задачи", emoji: "⚙️" },
+  search: { label: "поиск и структурирование информации", emoji: "🔍" }
+};
+
+// === Маппинг ответов в боли ===
+// q2 — с чем работаешь
+const Q2_TO_PAIN = {
+  docs: "docs",
+  people: "people",
+  data: "data",
+  content: "content",
+  team: null, // team в q2 — не боль, а контекст руководителя
+  mixed: null // mixed — не усиливает конкретную боль
+};
+
+// q3 — что отнимает время (главный источник болей)
+const Q3_TO_PAIN = {
+  docs: "docs",
+  people: "people",
+  data: "data",
+  content: "content",
+  routine: "routine",
+  search: "search"
+};
+
+// q1 + q6 → контекст
+function getContext(answers) {
+  const q1 = answers[0] || [];
+  const q6 = answers[5] || [];
+
+  // Если человек сказал "продукт на продажу" в q6 — это сильный сигнал
+  // Но контекст всё равно зависит от q1 (роли)
+  // Главное правило: q1 — приоритет
+
+  // Берём первый ответ из q1 как основной
+  if (q1.includes("manager")) return "manager";
+  if (q1.includes("business")) return "business";
+  if (q1.includes("expert")) return "expert";
+  if (q1.includes("creator")) return "creator";
+  if (q1.includes("employee")) return "employee";
+  if (q1.includes("search")) return "search_role";
+
+  return "employee"; // дефолт
+}
+
+// Определяем, может ли человек продавать ИИ-сервисы (для блока "+ возможность заработка")
+function canSellAI(answers, contextKey) {
+  const q1 = answers[0] || [];
+  const q5 = answers[4] || [];
+  const q6 = answers[5] || [];
+
+  // Наёмный сотрудник без сигналов на заработок — не показываем
+  if (contextKey === "employee") {
+    return q5.includes("earn") || q6.includes("product") || q6.includes("service");
+  }
+
+  // Эксперт / предприниматель / творческий / в поиске — всегда показываем как опцию
+  return ["expert", "business", "creator", "search_role"].includes(contextKey);
+}
+
+// Собираем боли с весами
+function getPains(answers) {
+  const weights = { docs: 0, people: 0, data: 0, content: 0, routine: 0, search: 0 };
+
+  const q2 = answers[1] || [];
+  const q3 = answers[2] || [];
+  const q5 = answers[4] || [];
+
+  // q2: с чем работаешь — даёт основу
+  q2.forEach(v => {
+    const pain = Q2_TO_PAIN[v];
+    if (pain) weights[pain] += 2;
+  });
+
+  // q3: что отнимает время — это главный источник болей
+  q3.forEach(v => {
+    const pain = Q3_TO_PAIN[v];
+    if (pain) weights[pain] += 3;
+  });
+
+  // q5: дополнительные сигналы
+  if (q5.includes("time")) weights.routine += 1;
+  if (q5.includes("miss")) {
+    weights.people += 1;
+    weights.docs += 1;
+  }
+
+  // Возвращаем боли с весом > 0, отсортированные по убыванию
+  const sorted = Object.entries(weights)
+    .filter(([k, v]) => v > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k]) => k);
+
+  // Если нигде не выбрали — даём дефолт routine
+  if (sorted.length === 0) return ["routine"];
+
+  // Берём топ-3 болей максимум
+  return sorted.slice(0, 3);
+}
+
+// Уровень техники
+function getTechLevel(answers) {
+  const q7 = answers[6] || [];
+  if (q7.includes("newbie")) return "newbie";
+  if (q7.includes("user")) return "user";
+  if (q7.includes("tried")) return "tried";
+  if (q7.includes("builder") || q7.includes("tech")) return "builder";
+  return "user";
+}
+
+let state = { step: -1, answers: {} };
+const app = document.getElementById('app');
+
+function render() {
+  if (state.step === -1) renderIntro();
+  else if (state.step < QUESTIONS.length) renderQuestion();
+  else renderResult();
+}
+
+function renderIntro() {
+  app.innerHTML = `
+    <div class="card">
+      <div class="intro">
+        <div class="intro-icon">✦</div>
+        <h2 class="question-text" style="text-align:center;margin-bottom:14px;">Найди свой ИИ-инструмент<br/>за 2 минуты</h2>
+        <p style="color:var(--ink-muted);font-size:15px;max-width:440px;margin:0 auto 8px;">7 вопросов о твоей работе и задачах — на выходе ты получаешь персональную рекомендацию: какой именно сервис тебе стоит собрать первым.</p>
+
+        <div class="intro-features">
+          <div class="feat">
+            <div class="feat-num">7</div>
+            <div class="feat-label">вопросов</div>
+          </div>
+          <div class="feat">
+            <div class="feat-num">2</div>
+            <div class="feat-label">минуты</div>
+          </div>
+        </div>
+
+        <button class="btn-start" onclick="start()">Начать квиз →</button>
+      </div>
+    </div>
+  `;
+}
+
+function start() {
+  state.step = 0;
+  render();
+}
+
+function renderQuestion() {
+  const i = state.step;
+  const Q = QUESTIONS[i];
+  const total = QUESTIONS.length;
+  const pct = ((i) / total) * 100;
+  const selected = state.answers[i] || [];
+  const hasSelection = selected.length > 0;
+
+  app.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="progress-text"><span>${i + 1}</span> / ${total}</div>
+    </div>
+
+    <div class="card question-anim">
+      <div class="question-num">Вопрос ${i + 1}</div>
+      <h2 class="question-text">${Q.q}</h2>
+      <p class="question-hint">Можно выбрать несколько вариантов</p>
+
+      <div class="options">
+        ${Q.o.map(opt => `
+          <button class="option ${selected.includes(opt.v) ? 'selected' : ''}" data-v="${opt.v}" onclick="toggle('${opt.v}')">
+            <span class="option-marker"></span>
+            <span>${opt.t}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="nav">
+        <button class="btn btn-back" onclick="back()" ${i === 0 ? 'disabled' : ''}>← Назад</button>
+        <button class="btn btn-next" onclick="next()" ${!hasSelection ? 'disabled' : ''}>${i === total - 1 ? 'Узнать результат' : 'Дальше'} →</button>
+      </div>
+    </div>
+  `;
+}
+
+function toggle(v) {
+  if (!state.answers[state.step]) state.answers[state.step] = [];
+  const arr = state.answers[state.step];
+  const idx = arr.indexOf(v);
+  if (idx === -1) arr.push(v);
+  else arr.splice(idx, 1);
+
+  // Точечное обновление без перерисовки карточки — чтобы не моргало
+  document.querySelectorAll('.option').forEach(btn => {
+    const val = btn.getAttribute('data-v');
+    if (arr.includes(val)) btn.classList.add('selected');
+    else btn.classList.remove('selected');
+  });
+
+  // Обновляем состояние кнопки "Дальше"
+  const nextBtn = document.querySelector('.btn-next');
+  if (nextBtn) {
+    if (arr.length > 0) nextBtn.removeAttribute('disabled');
+    else nextBtn.setAttribute('disabled', '');
+  }
+}
+
+function back() {
+  if (state.step > 0) {
+    state.step--;
+    render();
+  }
+}
+
+function next() {
+  const arr = state.answers[state.step];
+  if (arr && arr.length > 0) {
+    state.step++;
+    render();
+  }
+}
+
+function buildResult() {
+  const answers = state.answers;
+  const contextKey = getContext(answers);
+  const ctx = CONTEXTS[contextKey];
+  const pains = getPains(answers);
+  const techLevel = getTechLevel(answers);
+  const showSellBlock = canSellAI(answers, contextKey);
+
+  // Заголовок результата
+  let title;
+  if (pains.length === 1) {
+    title = `Твой главный фронт — ${PAINS[pains[0]].label}`;
+  } else if (pains.length === 2) {
+    title = `Два направления, где ИИ окупится первым`;
+  } else {
+    title = `Три направления, где ИИ снимет с тебя нагрузку`;
+  }
+
+  // Тагляйн под контекст
+  const taglines = {
+    employee: "Вот какие ИИ-инструменты реально облегчат твою работу в найме",
+    expert: "Вот что тебе как эксперту стоит автоматизировать в первую очередь",
+    business: "Вот где ИИ даст бизнесу больше всего отдачи в первый месяц",
+    manager: "Вот какие ИИ-инструменты освободят тебе время как руководителю",
+    creator: "Вот что ИИ может взять на себя в работе с контентом",
+    search_role: "Вот какие ИИ-инструменты пригодятся тебе уже сейчас"
+  };
+  const tag = taglines[contextKey];
+
+  // Собираем блоки по болям
+  const painBlocks = pains.map(painKey => {
+    const pain = PAINS[painKey];
+    const examples = ctx.examplesPool[painKey] || [];
+    // Берём первые 3 примера
+    const top = examples.slice(0, 3);
+    return { painKey, pain, examples: top };
+  });
+
+  // Контекстный комментарий внизу
+  let footer = "";
+  if (techLevel === "newbie") {
+    footer = "Не пугайся, что выглядит сложно — собирается всё это голосом или текстом, как разговор с помощником. Программировать не нужно.";
+  } else if (techLevel === "user") {
+    footer = "Хорошая новость: всё это собирается без программирования. Достаточно описать словами, что должно получиться.";
+  } else if (techLevel === "tried") {
+    footer = "Если уже работал(а) с ChatGPT — освоишь сборку быстро. Принцип тот же, только результатом становится не текст, а рабочий сервис.";
+  } else {
+    footer = "С базовым техническим бэкграундом ты соберёшь любой из этих сервисов за вечер. Скорость — главное преимущество.";
+  }
+
+  return {
+    contextKey,
+    contextName: ctx.name,
+    pains,
+    title,
+    tag,
+    painBlocks,
+    showSellBlock,
+    footer
+  };
+}
+
+function renderResult() {
+  const R = buildResult();
+
+  const painBlocksHTML = R.painBlocks.map((b, idx) => `
+    <div class="result-block">
+      <div class="result-block-label">${String(idx + 1).padStart(2, '0')} · ${b.pain.emoji} ${b.pain.label.charAt(0).toUpperCase() + b.pain.label.slice(1)}</div>
+      <ul class="result-examples">
+        ${b.examples.map(e => `<li>${e}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+
+  const sellBlockHTML = R.showSellBlock ? `
+    <div class="result-block sell-block">
+      <div class="result-block-label">💰 Бонусом — возможность зарабатывать</div>
+      <p>То, что ты соберёшь для себя, ты можешь продавать дальше: как услугу клиентам, как готовый продукт, как встраиваемое решение. Те, кто умеют собирать ИИ-сервисы, уже берут за это от 30 до 100 тысяч рублей за проект — рынок только формируется.</p>
+    </div>
+  ` : '';
+
+  app.innerHTML = `
+    <div class="result">
+      <div class="card">
+        <div class="result-label">Твой персональный результат</div>
+        <h2 class="result-title">${R.title}</h2>
+        <p class="result-tagline">${R.tag}</p>
+
+        <div class="context-tag">
+          <span class="context-tag-dot"></span>
+          Подобрано под профиль: <strong>${R.contextName}</strong>
+        </div>
+
+        ${painBlocksHTML}
+
+        ${sellBlockHTML}
+
+        <div class="result-footer-note">
+          ${R.footer}
+        </div>
+
+        <div class="cta-block">
+          <p class="cta-block-text">
+            <strong>А если хочешь узнать, как именно собрать что-то из этого под твои задачи —</strong><br/>
+            напиши моей помощнице. Она бесплатно расскажет, что подойдёт тебе лучше всего и с чего начать.
+          </p>
+          <a class="cta-btn" href="https://t.me/m/HclHNHmjNDcy" target="_blank" rel="noopener">
+            Написать помощнице
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="result-footer">
+          <button class="restart-btn" onclick="restart()">Пройти квиз заново</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function restart() {
+  state = { step: -1, answers: {} };
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
